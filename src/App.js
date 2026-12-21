@@ -1,9 +1,128 @@
-import React, { useState } from 'react';
-import { Menu, X, Linkedin, Mail, Phone, MapPin, Code, Briefcase, GraduationCap, User, FileText } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Briefcase,
+  Code2,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  Sparkles,
+  X
+} from 'lucide-react';
+import './App.css';
+
+const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'];
+
+const skillGroups = [
+  { title: 'Languages', icon: 'C+', items: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'HTML5'] },
+  { title: 'Frontend', icon: '</>', items: ['React.js', 'CSS3', 'Tailwind CSS', 'Responsive Design', 'Flexbox', 'Grid'] },
+  { title: 'Backend', icon: '{ }', items: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'MySQL'] },
+  { title: 'Tools', icon: '⌘', items: ['VS Code', 'Git', 'GitHub', 'Postman', 'Vite', 'npm'] },
+];
+
+const projects = [
+  {
+    number: '01',
+    title: 'Multi-Agent AI Trading Platform',
+    description: 'Built an intelligent trading platform where specialized agents coordinate market analysis, trading decisions and risk management with real-time data flows.',
+    tech: ['React', 'Python', 'FastAPI', 'MongoDB'],
+    accent: 'green'
+  },
+  {
+    number: '02',
+    title: 'Samarth Enterprises',
+    description: 'Built an enterprise website for a construction company with a service catalogue, portfolio pages, enquiry forms and a responsive contact experience.',
+    tech: ['React', 'Node.js', 'MongoDB Atlas'],
+    accent: 'coral'
+  },
+  {
+    number: '03',
+    title: 'AI Resume Analyzer',
+    description: 'Developed an AI-powered resume analysis system with job matching, keyword extraction, skill-gap insights and interview question recommendations.',
+    tech: ['Python', 'FastAPI', 'React', 'Gemini AI'],
+    accent: 'violet'
+  },
+  {
+    number: '04',
+    title: 'Personal Portfolio Website',
+    description: 'Designed and developed a responsive portfolio showcasing education, projects, skills and internship experience with smooth navigation.',
+    tech: ['React', 'JavaScript', 'CSS'],
+    accent: 'gold'
+  },
+  {
+    number: '05',
+    title: 'Premier Schools Exhibition',
+    description: 'Created a modern event and admissions website with school listings, exhibition schedules, enquiry flows and mobile-first layouts.',
+    tech: ['React', 'HTML', 'CSS', 'JavaScript'],
+    accent: 'pink'
+  }
+];
+
+const experience = [
+  {
+    role: 'Web Development Intern',
+    company: 'Prodigy InfoTech',
+    period: 'Jan 2026 – Feb 2026',
+    location: 'Remote',
+    points: [
+      'Built a full-featured restaurant platform with authentication, cart and search.',
+      'Developed a precision stopwatch and Tic-Tac-Toe application with AI logic.',
+      'Created a React weather app and personal portfolio using modern UI principles.'
+    ]
+  },
+  {
+    role: 'Front-End Development Intern',
+    company: 'SaiKet Systems',
+    period: 'Dec 2025 – Jan 2026',
+    location: 'Remote',
+    points: [
+      'Built a responsive restaurant website with dynamic product cards and cart functionality.',
+      'Created a task manager with CRUD operations, filters and local-storage persistence.',
+      'Designed quiz, coffee shop and space-explorer experiences with modern CSS.'
+    ]
+  },
+  {
+    role: 'Web Development Intern',
+    company: 'CodSoft',
+    period: 'Dec 2025 – Jan 2026',
+    location: 'Remote',
+    points: [
+      'Developed a professional portfolio and TechFlow landing page.',
+      'Built a fully functional calculator with responsive design and keyboard support.'
+    ]
+  },
+  {
+    role: 'Front End Developer Intern',
+    company: 'Overload Ware Labs AI',
+    period: 'Oct 2025',
+    location: 'Remote',
+    points: [
+      'Designed an AI-themed landing page with interactive form elements.',
+      'Implemented responsive flexbox layouts, gradients, transitions and consistent branding.'
+    ]
+  }
+];
 
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const sections = navItems.map((item) => document.getElementById(item.toLowerCase()));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-35% 0px -55%', threshold: 0 }
+    );
+    sections.filter(Boolean).forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (sectionId) => {
     setActiveSection(sectionId);
@@ -12,458 +131,181 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-slate-900/98 backdrop-blur-sm z-50 border-b border-slate-700/50">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">
-              SW
-            </h1>
-            
-            {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-8">
-              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase())}
-                  className={`text-sm font-medium transition-colors ${
-                    activeSection === item.toLowerCase()
-                      ? 'text-cyan-400'
-                      : 'text-gray-300 hover:text-cyan-400'
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
+    <div className="portfolio">
+      <nav className="navbar" aria-label="Primary navigation">
+        <button className="brand" onClick={() => scrollToSection('home')} aria-label="Go to home">
+          <span>SGW</span>
+        </button>
+        <div className="nav-links">
+          {navItems.map((item) => (
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-white"
+              key={item}
+              className={activeSection === item.toLowerCase() ? 'nav-link active' : 'nav-link'}
+              onClick={() => scrollToSection(item.toLowerCase())}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {item}
             </button>
-          </div>
-
-          {/* Mobile Menu */}
-          {isMenuOpen && (
-            <div className="md:hidden mt-4 pb-4">
-              {['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase())}
-                  className="block w-full text-left py-2 text-gray-300 hover:text-cyan-400"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
+        <a className="nav-contact" href="mailto:walkeshivanjali970@gmail.com">
+          Let's talk <ArrowRight size={16} />
+        </a>
+        <button className="menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+          {isMenuOpen ? <X /> : <Menu />}
+        </button>
+        {isMenuOpen && (
+          <div className="mobile-menu">
+            {navItems.map((item) => (
+              <button key={item} onClick={() => scrollToSection(item.toLowerCase())}>{item}</button>
+            ))}
+          </div>
+        )}
       </nav>
 
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-20">
-        <div className="text-center">
-          <div className="mb-6">
-            <div className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-6xl font-bold text-white">
-              SW
-            </div>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-8">
-            Shivanjali Walke
-          </h1>
-          <div className="flex justify-center space-x-4 mb-8">
-            <a
-              href="https://www.linkedin.com/in/shivanjali-walke-356952347"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-blue-600 hover:bg-blue-700 rounded-full transition-colors"
-            >
-              <Linkedin size={24} className="text-white" />
-            </a>
-            <a
-              href="mailto:walkeshivanjali970@gmail.com"
-              className="p-3 bg-purple-600 hover:bg-purple-700 rounded-full transition-colors"
-            >
-              <Mail size={24} className="text-white" />
-            </a>
-            <a
-              href="tel:9021306620"
-              className="p-3 bg-purple-600 hover:bg-purple-700 rounded-full transition-colors"
-            >
-              <Phone size={24} className="text-white" />
-            </a>
-          </div>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all"
-          >
-            Get In Touch
-          </button>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 flex items-center">
-            <User className="mr-4 text-purple-400" size={40} />
-            About Me
-          </h2>
-                      <div className="bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50">
-            <p className="text-gray-300 text-lg leading-relaxed mb-6">
-              Motivated and detail-oriented Computer Engineering student (T.E.) seeking internship opportunities in Web Development. I specialize in building user-focused digital solutions with expertise in the MERN stack and modern web technologies. I've completed multiple internships developing responsive websites, interactive applications, and dynamic web platforms with real-world impact.
+      <main>
+        <section id="home" className="hero section">
+          <div className="hero-orb orb-one" />
+          <div className="hero-orb orb-two" />
+          <div className="hero-content">
+            <h1>Shivanjali<br /><em>Ganesh Walke.</em></h1>
+            <p className="hero-role">Full-Stack Web Developer <span>&</span> React Developer</p>
+            <p className="hero-copy">
+              I build responsive, accessible and memorable digital experiences with modern frontend and full-stack technologies.
             </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="flex items-start space-x-3">
-                <GraduationCap className="text-purple-400 mt-1" size={24} />
-                <div>
-                  <h3 className="text-white font-semibold mb-1">Education</h3>
-                  <p className="text-gray-400 text-sm">B.E. Computer Engineering</p>
-                  <p className="text-gray-400 text-sm">Genba Sopanrao Moze College of Engineering, Balewadi, Pune</p>
-                  <p className="text-cyan-400 text-sm font-semibold">2023 – Present (Expected Graduation: 2027)</p>
-                  <p className="text-cyan-400 text-sm font-semibold">CGPA: 8.33 (Up to Semester 5)</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="text-cyan-400 mt-1" size={24} />
-                <div>
-                  <h3 className="text-white font-semibold mb-1">Location</h3>
-                  <p className="text-gray-400 text-sm">Pune, Maharashtra, India</p>
-                  <p className="text-gray-400 text-sm">Available for Remote & On-site Work</p>
-                </div>
-              </div>
+            <div className="hero-actions">
+              <button className="primary-button" onClick={() => scrollToSection('projects')}>
+                Explore my work <ArrowRight size={18} />
+              </button>
+              <a className="secondary-button" href="mailto:walkeshivanjali970@gmail.com">
+                <Mail size={17} /> Contact me
+              </a>
             </div>
           </div>
-        </div>
-      </section>
+          <div className="hero-aside">
+            <div className="portrait">
+              <div className="portrait-ring ring-one" />
+              <div className="portrait-ring ring-two" />
+              <span>SGW</span>
+              <Sparkles className="portrait-spark" size={25} />
+            </div>
+            <div className="hero-socials">
+              <a href="https://www.linkedin.com/in/shivanjali-walke-356952347" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+              <a href="mailto:walkeshivanjali970@gmail.com" aria-label="Email"><Mail size={18} /></a>
+              <a href="tel:+919021306620" aria-label="Phone"><Phone size={18} /></a>
+            </div>
+          </div>
+          <div className="hero-stats">
+            <div><strong>9.05</strong><span>Current CGPA</span></div>
+            <div><strong>4+</strong><span>Internships</span></div>
+            <div><strong>15+</strong><span>Projects built</span></div>
+          </div>
+        </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-6xl mx-auto w-full">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 flex items-center justify-center">
-            <Code className="mr-4 text-purple-400" size={40} />
-            Technical Skills
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Frontend',
-                skills: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Responsive Design'],
-                icon: '🎨'
-              },
-              {
-                title: 'Backend',
-                skills: ['Node.js', 'MongoDB', 'MongoDB Atlas', 'REST APIs', 'SMTP', 'POP3'],
-                icon: '⚙️'
-              },
-              {
-                title: 'Languages',
-                skills: ['C', 'C++', 'Python', 'JavaScript', 'PHP (Basics)'],
-                icon: '💻'
-              },
-              {
-                title: 'Tools & Software',
-                skills: ['Visual Studio Code', 'Git', 'npm', 'VS Code'],
-                icon: '🛠️'
-              },
-              {
-                title: 'Advanced CSS',
-                skills: ['Gradients', 'Animations', 'Flexbox', 'Grid', 'Custom Scrollbars'],
-                icon: '✨'
-              },
-              {
-                title: 'Soft Skills',
-                skills: ['Communication', 'Problem-solving', 'Team Collaboration', 'Time Management'],
-                icon: '🤝'
-              }
-            ].map((category, idx) => (
-              <div
-                key={idx}
-                className="bg-slate-800/80 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-cyan-500/50 transition-all"
-              >
-                <div className="text-4xl mb-4">{category.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-4">{category.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 bg-cyan-600/20 text-cyan-300 rounded-full text-sm"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <section id="about" className="about section">
+          <div className="section-heading">
+            <span className="section-number">01</span>
+            <div><p>Get to know me</p><h2>About</h2></div>
+          </div>
+          <div className="about-grid">
+            <div className="about-intro">
+              <p className="lead">Full-stack developer building data-aware applications with modern React, Python and MERN technologies.</p>
+              <p>Engineering student and multi-internship web developer with experience creating responsive platforms, REST APIs and AI-enabled applications. I combine JavaScript and Python development with strong problem-solving, UI design and collaborative delivery skills.</p>
+              <a className="text-link" href="mailto:walkeshivanjali970@gmail.com">Start a conversation <ArrowRight size={16} /></a>
+            </div>
+            <div className="info-cards">
+              <article>
+                <GraduationCap size={22} />
+                <div><span>Education</span><h3>B.E. Computer Engineering</h3><p>Genba Sopanrao Moze College · 2023–2027</p></div>
+              </article>
+              <article>
+                <MapPin size={22} />
+                <div><span>Based in</span><h3>Pune, Maharashtra</h3><p>Open to remote and on-site roles</p></div>
+              </article>
+              <article>
+                <GraduationCap size={22} />
+                <div><span>Languages</span><h3>English · Marathi · Hindi</h3><p>Professional and conversational communication</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="skills section">
+          <div className="section-heading light">
+            <span className="section-number">02</span>
+            <div><p>What I work with</p><h2>Skills</h2></div>
+          </div>
+          <div className="skills-grid">
+            {skillGroups.map((group, index) => (
+              <article className="skill-card" key={group.title}>
+                <div className="skill-card-top"><span className="skill-icon">{group.icon}</span><span>0{index + 1}</span></div>
+                <h3>{group.title}</h3>
+                <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-6xl mx-auto w-full">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 flex items-center justify-center">
-            <FileText className="mr-4 text-purple-400" size={40} />
-            Projects
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Vrundavan Restaurant',
-                description: 'Full-featured restaurant landing page with interactive menu system, shopping cart with real-time calculations, user authentication modal, search functionality, and review section.',
-                tech: ['React.js', 'HTML5', 'CSS3', 'JavaScript'],
-                color: 'from-orange-600 to-red-600'
-              },
-              {
-                title: 'ChronoLux',
-                description: 'Precision stopwatch application featuring animated clock hands, circular progress ring animation, lap recording with timestamps, and futuristic UI with gradient effects and glow animations.',
-                tech: ['JavaScript', 'HTML5', 'CSS3'],
-                color: 'from-yellow-600 to-orange-600'
-              },
-              {
-                title: 'Nought & Crown',
-                description: 'Interactive Tic-Tac-Toe game with minimax-based AI opponent, dual-mode gameplay (Player vs Player and Player vs AI), win condition detection, and persistent score tracking.',
-                tech: ['JavaScript', 'HTML5', 'CSS3', 'Game AI'],
-                color: 'from-blue-600 to-cyan-600'
-              },
-              {
-                title: 'Weather Application',
-                description: 'React-based weather application using Vite build tool, featuring real-time data integration via WeatherAPI, geolocation support, city search functionality, and glassmorphism UI with Tailwind CSS.',
-                tech: ['React.js', 'Vite', 'Tailwind CSS', 'WeatherAPI', 'Lucide React'],
-                color: 'from-cyan-600 to-blue-600'
-              },
-              {
-                title: 'Personal Portfolio',
-                description: 'Modern portfolio website with smooth scroll navigation, intersection observer animations, parallax effects on floating elements, animated statistics counters, and contact form with validation.',
-                tech: ['HTML5', 'CSS3', 'JavaScript'],
-                color: 'from-purple-600 to-pink-600'
-              },
-              {
-                title: 'Samrath Enterprises',
-                description: 'Professional business website for a service-based organization. Features an enquiry form with secure database storage via SMTP/POP3 protocols.',
-                tech: ['React.js', 'Node.js', 'MongoDB Atlas', 'HTML', 'CSS', 'JavaScript'],
-                color: 'from-green-600 to-emerald-600'
-              },
-              {
-                title: 'FOODHUB',
-                description: 'Fully responsive restaurant website with dynamic product cards, interactive menu with add-to-cart functionality, quantity selectors, and fixed sticky header navigation.',
-                tech: ['HTML5', 'CSS3', 'JavaScript'],
-                color: 'from-orange-600 to-amber-600'
-              },
-              {
-                title: 'TaskFlow',
-                description: 'Full-featured task management app with local storage integration, filter functionality, CRUD operations, real-time statistics dashboard, and notification system.',
-                tech: ['HTML', 'CSS', 'JavaScript'],
-                color: 'from-teal-600 to-green-600'
-              },
-              {
-                title: 'Cosmic Explorer',
-                description: 'Educational space exploration website with grid-based layouts, lesson tracking system, sidebar navigation, and custom animations for enhanced user engagement.',
-                tech: ['HTML5', 'CSS3', 'JavaScript', 'Grid Layout'],
-                color: 'from-indigo-600 to-purple-600'
-              },
-              {
-                title: 'Velour Brew House',
-                description: 'Premium coffee shop website featuring smooth scroll navigation, intersection observer animations, menu selection, order form with validation, and responsive design.',
-                tech: ['HTML5', 'CSS3', 'JavaScript'],
-                color: 'from-amber-700 to-orange-700'
-              },
-              {
-                title: 'Interactive JavaScript Quiz',
-                description: 'Dynamic quiz application with dynamic question loading, progress tracking, score calculation, result display with performance feedback, and animated UI elements.',
-                tech: ['HTML5', 'CSS3', 'JavaScript'],
-                color: 'from-rose-600 to-pink-600'
-              },
-              {
-                title: 'Twist Blog',
-                description: 'Semantic HTML blog page utilizing proper HTML5 structure with header, main, article, section, figure, and footer elements for accessibility.',
-                tech: ['HTML5', 'CSS3', 'Semantic HTML'],
-                color: 'from-cyan-600 to-blue-600'
-              },
-              {
-                title: 'Owl AI',
-                description: 'AI-themed landing page with interactive form elements, gradient backgrounds, responsive design, and modern UI with Font Awesome icons.',
-                tech: ['HTML5', 'CSS3', 'JavaScript', 'Font Awesome'],
-                color: 'from-purple-600 to-violet-600'
-              },
-              {
-                title: 'Movie Review Website',
-                description: 'Dynamic platform allowing users to post and read movie reviews with user ratings and interactive comment sections for feedback.',
-                tech: ['JavaScript', 'Node.js', 'MongoDB', 'HTML', 'CSS'],
-                color: 'from-pink-600 to-rose-600'
-              }
-            ].map((project, idx) => (
-              <div
-                key={idx}
-                className="bg-slate-800/80 backdrop-blur-sm rounded-xl overflow-hidden border border-slate-700/50 hover:border-cyan-500/50 transition-all hover:transform hover:scale-105"
-              >
-                <div className={`h-2 bg-gradient-to-r ${project.color}`}></div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
-                  <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-2 py-1 bg-cyan-600/20 text-cyan-300 rounded text-xs"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+        <section id="projects" className="projects section">
+          <div className="section-heading">
+            <span className="section-number">03</span>
+            <div><p>Selected work</p><h2>Projects</h2></div>
+          </div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className={`project-card ${project.accent}`} key={project.title}>
+                <div className="project-visual"><span>{project.number}</span><div className="project-symbol"><Code2 /></div></div>
+                <div className="project-body">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Experience Section */}
-      <section id="experience" className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-4xl mx-auto w-full">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-12 flex items-center justify-center">
-            <Briefcase className="mr-4 text-purple-400" size={40} />
-            Experience
-          </h2>
-          <div className="space-y-8">
-            {[
-              {
-                title: 'Web Development Intern',
-                company: 'Prodigy InfoTech',
-                period: 'January 2026 – February 2026',
-                location: 'Remote',
-                highlights: [
-                  'Developed full-featured restaurant landing page (Vrundavan Restaurant) with interactive menu, shopping cart, user authentication modal, and search functionality',
-                  'Created precision stopwatch application (ChronoLux) with animated clock hands, lap recording system, and futuristic UI with gradient effects',
-                  'Built interactive Tic-Tac-Toe game (Nought & Crown) with minimax-based AI opponent and dual-mode gameplay',
-                  'Designed modern personal portfolio website with smooth scroll navigation, parallax effects, and animated statistics counters',
-                  'Developed React-based weather application using Vite with WeatherAPI integration, geolocation support, and glassmorphism UI',
-                  'Demonstrated proficiency in vanilla JavaScript, React.js, Vite, API integration, DOM manipulation, and advanced CSS techniques'
-                ]
-              },
-              {
-                title: 'Front-End Development Intern',
-                company: 'SaiKet Systems',
-                period: 'December 2025 – January 2026',
-                location: 'Remote',
-                highlights: [
-                  'Developed semantic HTML blog page (Twist Blog) with proper HTML5 structure',
-                  'Created responsive restaurant website (FOODHUB) with interactive product cards and add-to-cart functionality',
-                  'Built educational space exploration website (Cosmic Explorer) with grid layouts and lesson tracking',
-                  'Designed interactive JavaScript quiz application with dynamic question loading and performance feedback',
-                  'Created full-featured task management app (TaskFlow) with local storage and CRUD operations',
-                  'Developed premium coffee shop website (Velour Brew House) with smooth animations and form validation',
-                  'Implemented advanced CSS techniques including gradients, animations, and modern UI patterns'
-                ]
-              },
-              {
-                title: 'Web Development Intern',
-                company: 'CodSoft',
-                period: 'December 2025 – January 2026',
-                location: 'Remote',
-                highlights: [
-                  'Developed responsive portfolio website with sticky navigation and professional styling',
-                  'Created TechFlow landing page with gradient backgrounds and animated hero section',
-                  'Built fully functional calculator web application with responsive design and keyboard support',
-                  'Demonstrated proficiency in HTML5, CSS3, JavaScript, and modern UI/UX principles'
-                ]
-              },
-              {
-                title: 'Front End Developer Intern',
-                company: 'Overload Ware Labs AI',
-                period: 'October 2025',
-                location: 'Remote',
-                highlights: [
-                  'Designed and developed AI-themed landing page (Owl AI) with interactive form elements',
-                  'Implemented gradient backgrounds and responsive design using HTML, CSS, and Font Awesome icons',
-                  'Created engaging user interfaces with advanced CSS techniques (gradients, shadows, transitions)',
-                  'Developed fixed header navigation with logo branding and consistent brand identity',
-                  'Built responsive layouts using flexbox for optimal display across devices'
-                ]
-              }
-            ].map((exp, idx) => (
-              <div key={idx} className="bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Briefcase className="text-white" size={24} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-white mb-1">
-                      {exp.title}
-                    </h3>
-                    <p className="text-cyan-400 font-semibold mb-1">
-                      {exp.company} | {exp.period} | {exp.location}
-                    </p>
-                    <ul className="space-y-2 mt-4">
-                      {exp.highlights.map((highlight, i) => (
-                        <li key={i} className="flex items-start space-x-2">
-                          <span className="text-cyan-400 mt-1">•</span>
-                          <span className="text-gray-300 text-sm">{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+        <section id="experience" className="experience section">
+          <div className="section-heading light">
+            <span className="section-number">04</span>
+            <div><p>Where I've contributed</p><h2>Experience</h2></div>
+          </div>
+          <div className="timeline">
+            {experience.map((job) => (
+              <article className="timeline-item" key={`${job.company}-${job.period}`}>
+                <div className="timeline-marker"><Briefcase size={18} /></div>
+                <div className="timeline-meta"><span>{job.period}</span><span>{job.location}</span></div>
+                <div className="timeline-content">
+                  <h3>{job.role}</h3>
+                  <h4>{job.company}</h4>
+                  <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-4xl mx-auto w-full text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-8">
-            Let's Work Together
-          </h2>
-          <p className="text-xl text-gray-300 mb-12">
-            I'm currently looking for internship opportunities in web development. Let's connect!
-          </p>
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <a
-              href="mailto:walkeshivanjali970@gmail.com"
-              className="bg-slate-800/80 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-cyan-500/50 transition-all"
-            >
-              <Mail className="mx-auto mb-4 text-purple-400" size={32} />
-              <h3 className="text-white font-semibold mb-2">Email</h3>
-              <p className="text-gray-400 text-sm break-all">walkeshivanjali970@gmail.com</p>
-            </a>
-            <a
-              href="tel:9021306620"
-              className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-purple-500/20 hover:border-purple-500/50 transition-all"
-            >
-              <Phone className="mx-auto mb-4 text-purple-400" size={32} />
-              <h3 className="text-white font-semibold mb-2">Phone</h3>
-              <p className="text-gray-400 text-sm">+91 9021306620</p>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/shivanjali-walke-356952347"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-purple-500/20 hover:border-purple-500/50 transition-all"
-            >
-              <Linkedin className="mx-auto mb-4 text-purple-400" size={32} />
-              <h3 className="text-white font-semibold mb-2">LinkedIn</h3>
-              <p className="text-gray-400 text-sm">Connect with me</p>
+        <section id="contact" className="contact section">
+          <div className="contact-card">
+            <div>
+              <p className="contact-kicker">Have a project or opportunity?</p>
+              <h2>Let’s build something <em>great.</em></h2>
+            </div>
+            <a className="contact-button" href="mailto:walkeshivanjali970@gmail.com">
+              Say hello <ArrowRight size={20} />
             </a>
           </div>
-          <div className="text-gray-400 text-sm">
-            <p>Languages: English, Marathi, Hindi</p>
+          <div className="contact-links">
+            <a href="mailto:walkeshivanjali970@gmail.com"><Mail size={18} /><span><small>Email</small>walkeshivanjali970@gmail.com</span></a>
+            <a href="tel:+919021306620"><Phone size={18} /><span><small>Phone</small>+91 90213 06620</span></a>
+            <a href="https://www.linkedin.com/in/shivanjali-walke-356952347" target="_blank" rel="noreferrer"><Linkedin size={18} /><span><small>LinkedIn</small>Shivanjali Ganesh Walke</span></a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Footer */}
-      <footer className="bg-slate-900/98 border-t border-slate-700/50 py-6">
-        <div className="max-w-6xl mx-auto px-4 text-center text-gray-400">
-          <p>© 2025 Shivanjali Walke. Built with React & Tailwind CSS.</p>
-        </div>
+      <footer>
+        <button className="footer-brand" onClick={() => scrollToSection('home')}>SGW</button>
+        <p>© {new Date().getFullYear()} Shivanjali Ganesh Walke</p>
+        <button className="back-top" onClick={() => scrollToSection('home')}>Back to top ↑</button>
       </footer>
     </div>
   );
